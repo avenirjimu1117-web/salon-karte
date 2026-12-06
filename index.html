@@ -507,20 +507,20 @@
   // メニュー×店舗 → 同意書サイトのパス
   // ・nailはChoupinet用/Liora用のみ（Miroirはネイル非対応のためメニュー自体が出ない）
   // ・perm(まつげパーマ=ラッシュリフト)/extension(まつ毛エクステ)/eyebrow(アイブロウ)は
-  //   Choupinet用と、Miroir/Liora共通の2種類
+  //   Choupinet用・Liora用（2026-12-06〜）・Miroir用（shared＝元の共通フォーム）の3種類
   const CONSENT_PATH_MAP = {
     nail:      { choupinet: '/nail-choupinet',          liora: '/nail' },
-    perm:      { choupinet: '/lash-lift-choupinet',      shared: '/lash-lift' },
-    extension: { choupinet: '/lash-extension-choupinet', shared: '/lash-extension' },
-    eyebrow:   { choupinet: '/eyebrow-choupinet',        shared: '/eyebrow' },
+    perm:      { choupinet: '/lash-lift-choupinet',      liora: '/lash-lift-liora',      shared: '/lash-lift' },
+    extension: { choupinet: '/lash-extension-choupinet', liora: '/lash-extension-liora', shared: '/lash-extension' },
+    eyebrow:   { choupinet: '/eyebrow-choupinet',        liora: '/eyebrow-liora',        shared: '/eyebrow' },
   };
 
   function getConsentFormPath(storeId, menuKey) {
     const map = CONSENT_PATH_MAP[menuKey];
     if (!map) return null;
     if (storeId === 'choupinet') return map.choupinet || null;
-    if (menuKey === 'nail') return map.liora || null; // miroirはnailの選択肢自体がないためここには来ない想定
-    return map.shared || null; // miroir / liora 共通
+    if (storeId === 'liora' || menuKey === 'nail') return map.liora || null; // miroirはnailの選択肢自体がないためここには来ない想定
+    return map.shared || null; // miroir
   }
 
   // 選択メニュー分の同意書URLを「次のURLへ自動遷移する」チェーンとして組み立てる。
